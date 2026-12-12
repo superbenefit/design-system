@@ -105,18 +105,19 @@ const DashboardLayout = () => {
     { href: '#', label: 'Governance' }
   ];
 
+  // Placeholder labels and numbers that only show the layout. None of them is real data.
   const stats = [
-    { label: 'Total Members', value: '2,847', change: '+12%', up: true },
-    { label: 'Active DAOs', value: '143', change: '+8%', up: true },
-    { label: 'Grants Funded', value: '€4.2M', change: '+23%', up: true },
-    { label: 'Research Papers', value: '68', change: '+5', up: true }
+    { label: 'Metric label', value: '000', change: '+0%', up: true },
+    { label: 'Metric label', value: '000', change: '+0%', up: true },
+    { label: 'Metric label', value: '000', change: '+0%', up: true },
+    { label: 'Metric label', value: '000', change: '-0%', up: false }
   ];
 
   const activity = [
-    { project: 'Greenpill Grants', action: 'Round 7 closed', date: 'May 28, 2026', status: 'Completed' },
-    { project: 'DAOstar', action: 'Proposal submitted', date: 'May 26, 2026', status: 'In Review' },
-    { project: 'Plurality Book', action: 'Translation published', date: 'May 24, 2026', status: 'Live' },
-    { project: 'Regen Score', action: 'Audit completed', date: 'May 22, 2026', status: 'Completed' },
+    { project: 'Project name', action: 'Action, about 20 characters', date: 'Date', status: 'Completed' },
+    { project: 'Project name', action: 'Action, about 20 characters', date: 'Date', status: 'In Review' },
+    { project: 'Project name', action: 'Action, about 20 characters', date: 'Date', status: 'Live' },
+    { project: 'Project name', action: 'Action, about 20 characters', date: 'Date', status: 'Completed' },
   ];
 
   return (
@@ -210,11 +211,11 @@ const tdStyle = { padding: 'var(--space-md) var(--space-lg)', fontSize: 'var(--t
 
 const ChatLayout = () => {
   const [messages, setMessages] = React.useState([
-    { id: 1, sender: { name: 'Maya Chen', avatar: null, initials: 'MC', status: 'online' }, text: 'Hey! Have you seen the latest governance proposal from the Greenpill Network?', timestamp: '10:32 AM', isUser: false },
-    { id: 2, sender: { name: 'You', avatar: null, initials: 'YO', status: 'online' }, text: 'Not yet — what does it cover?', timestamp: '10:33 AM', isUser: true },
-    { id: 3, sender: { name: 'Maya Chen', avatar: null, initials: 'MC', status: 'online' }, text: 'It proposes a quadratic funding round for public goods in the regenerative finance space. They\'re looking for co-sponsors.', timestamp: '10:34 AM', isUser: false },
-    { id: 4, sender: { name: 'You', avatar: null, initials: 'YO', status: 'online' }, text: 'That sounds aligned with our mission. Let\'s bring it to the governance call next week.', timestamp: '10:36 AM', isUser: true },
-    { id: 5, sender: { name: 'Maya Chen', avatar: null, initials: 'MC', status: 'online' }, text: 'Great idea. I\'ll prepare a brief. Here\'s the contract snippet:', timestamp: '10:37 AM', isUser: false, type: 'code', codeLang: 'solidity' },
+    { id: 1, sender: { name: 'Member name', avatar: null, initials: 'MN', status: 'online' }, text: 'Message from another member, one sentence.', timestamp: '10:32 AM', isUser: false },
+    { id: 2, sender: { name: 'You', avatar: null, initials: 'YO', status: 'online' }, text: 'Your reply, a few words.', timestamp: '10:33 AM', isUser: true },
+    { id: 3, sender: { name: 'Member name', avatar: null, initials: 'MN', status: 'online' }, text: 'A longer message, about 120 characters, to show how a chat bubble wraps text across more than one line.', timestamp: '10:34 AM', isUser: false },
+    { id: 4, sender: { name: 'You', avatar: null, initials: 'YO', status: 'online' }, text: 'Your reply, one sentence.', timestamp: '10:36 AM', isUser: true },
+    { id: 5, sender: { name: 'Member name', avatar: null, initials: 'MN', status: 'online' }, text: 'const example = "a code message";', timestamp: '10:37 AM', isUser: false, type: 'code', codeLang: 'typescript' },
   ]);
   const [isTyping, setIsTyping] = React.useState(false);
   const typingRef = React.useRef(null);
@@ -228,8 +229,8 @@ const ChatLayout = () => {
       setIsTyping(false);
       setMessages(prev => [...prev, {
         id: Date.now() + 1,
-        sender: { name: 'Maya Chen', avatar: null, initials: 'MC', status: 'online' },
-        text: 'Got it — I\'ll review and get back to you.',
+        sender: { name: 'Member name', avatar: null, initials: 'MN', status: 'online' },
+        text: 'Automatic reply, one sentence.',
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         isUser: false
       }]);
@@ -238,7 +239,7 @@ const ChatLayout = () => {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', borderLeft: '1px solid var(--border-light)' }}>
-      <ChatThread messages={messages} isTyping={isTyping} title="Maya Chen" />
+      <ChatThread messages={messages} isTyping={isTyping} title="Member name" />
       <Composer onSend={handleSend} placeholder="Type a message... (Enter to send)" />
     </div>
   );
@@ -256,19 +257,20 @@ const TableLayout = () => {
   const [page, setPage] = React.useState(1);
   const perPage = 8;
 
+  // Placeholder rows that only show sorting, search and paging. None of them is real data.
   const allProjects = [
-    { id: 'GP-001', name: 'Greenpill Grants Round 7', lead: 'Kevin Owocki', status: 'Active', members: 23, budget: '€150,000' },
-    { id: 'DA-002', name: 'DAOstar One Standard', lead: 'Auryn Macmillan', status: 'Active', members: 18, budget: '€85,000' },
-    { id: 'PL-003', name: 'Plurality Research Network', lead: 'Glen Weyl', status: 'Active', members: 31, budget: '€200,000' },
-    { id: 'RG-004', name: 'Regen Score MVP', lead: 'Sacha St. Hilaire', status: 'Active', members: 12, budget: '€60,000' },
-    { id: 'ZK-005', name: 'ZK Credentials WG', lead: 'Anna Rose', status: 'In Review', members: 8, budget: '€45,000' },
-    { id: 'CO-006', name: 'Coordination Tooling', lead: 'Primavera De Filippi', status: 'In Review', members: 15, budget: '€120,000' },
-    { id: 'DS-007', name: 'Design System Initiative', lead: 'Ricky Mondello', status: 'Active', members: 7, budget: '€30,000' },
-    { id: 'AI-008', name: 'AI Alignment Study', lead: 'Divya Siddarth', status: 'In Review', members: 11, budget: '€90,000' },
-    { id: 'TO-009', name: 'Token Engineering Commons', lead: 'Griff Green', status: 'Completed', members: 29, budget: '€175,000' },
-    { id: 'PU-010', name: 'Public Goods Dashboard', lead: 'Carl Cervone', status: 'Active', members: 9, budget: '€55,000' },
-    { id: 'VT-011', name: 'Conviction Voting Research', lead: 'Michael Zargham', status: 'Completed', members: 13, budget: '€70,000' },
-    { id: 'SD-012', name: 'Soulbound Tokens Lab', lead: 'Puja Ohlhaver', status: 'In Review', members: 10, budget: '€80,000' },
+    { id: 'PR-001', name: 'Project name 1', lead: 'Lead name 1', status: 'Active', members: 23, budget: '€1,000' },
+    { id: 'PR-002', name: 'Project name 2', lead: 'Lead name 2', status: 'Active', members: 18, budget: '€2,000' },
+    { id: 'PR-003', name: 'Project name 3', lead: 'Lead name 3', status: 'Active', members: 31, budget: '€3,000' },
+    { id: 'PR-004', name: 'Project name 4', lead: 'Lead name 4', status: 'Active', members: 12, budget: '€4,000' },
+    { id: 'PR-005', name: 'Project name 5', lead: 'Lead name 5', status: 'In Review', members: 8, budget: '€5,000' },
+    { id: 'PR-006', name: 'Project name 6', lead: 'Lead name 6', status: 'In Review', members: 15, budget: '€6,000' },
+    { id: 'PR-007', name: 'Project name 7', lead: 'Lead name 7', status: 'Active', members: 7, budget: '€7,000' },
+    { id: 'PR-008', name: 'Project name 8', lead: 'Lead name 8', status: 'In Review', members: 11, budget: '€8,000' },
+    { id: 'PR-009', name: 'Project name 9', lead: 'Lead name 9', status: 'Completed', members: 29, budget: '€9,000' },
+    { id: 'PR-010', name: 'Project name 10', lead: 'Lead name 10', status: 'Active', members: 9, budget: '€10,000' },
+    { id: 'PR-011', name: 'Project name 11', lead: 'Lead name 11', status: 'Completed', members: 13, budget: '€11,000' },
+    { id: 'PR-012', name: 'Project name 12', lead: 'Lead name 12', status: 'In Review', members: 10, budget: '€12,000' },
   ];
 
   const filtered = allProjects
@@ -428,9 +430,9 @@ const pageBtnStyle = (isCurrent, isPage) => {
 
 const FormLayout = () => {
   const [form, setForm] = React.useState({
-    displayName: 'SuperBenefit Governance',
-    email: 'governance@superbenefit.org',
-    bio: 'Community of practice working on decentralized governance and systems transformation.',
+    displayName: 'Display name',
+    email: 'name@example.org',
+    bio: 'Bio, one or two sentences.',
     notifications: true,
     newsletter: false,
     theme: 'light'
@@ -623,27 +625,12 @@ const inputStyle = {
    ─────────────────────────────────────────────────────────────── */
 
 const EditorLayout = () => {
-  const [content, setContent] = React.useState('## Project Proposal: Quadratic Funding Round\n\nSuperBenefit proposes a new QF round focused on regenerative public goods in the Global South. This builds on our existing Greenpill Grants program.\n\n### Key objectives\n\n- Fund 10-15 early-stage projects with grants up to €20,000\n- Match contributions 1:1 using Gitcoin\'s quadratic funding protocol\n- Focus on climate resilience, community coordination, and open source tooling\n\n### Timeline\n\n- **May 2026** — Call for proposals\n- **June 2026** — Community review period\n- **July 2026** — Funding round goes live\n- **August 2026** — Recipients announced');
+  const [content, setContent] = React.useState('## Document title\n\nA paragraph of body text. Placeholder content that shows how headings, paragraphs and lists render in the editor and in the preview.\n\n### Section heading\n\n- List item\n- List item\n- List item\n\n### Another section heading\n\n- **Bold label**: list item text\n- **Bold label**: list item text');
   const [preview, setPreview] = React.useState(false);
 
-  const sampleCode = `// Quadratic funding matching pool
-interface QFRound {
-  matchingPool: bigint;
-  contributions: Map<string, Contribution[]>;
-}
-
-function calculateMatch(
-  round: QFRound,
-  recipientId: string
-): bigint {
-  const contribs = round.contributions
-    .get(recipientId) || [];
-  
-  const sumSqrt = contribs.reduce(
-    (acc, c) => acc + sqrt(c.amount), BigInt(0)
-  );
-  
-  return (sumSqrt * sumSqrt) / BigInt(contribs.length);
+  const sampleCode = `// Placeholder code that shows the code block's styling
+function add(a: number, b: number): number {
+  return a + b;
 }`;
 
   return (
@@ -668,7 +655,7 @@ function calculateMatch(
             <div style={{
               fontFamily: 'var(--font-serif)', fontSize: 'var(--text-2xl)', fontWeight: 700, color: 'var(--fg)',
               lineHeight: 1.15, marginBottom: 'var(--space-lg)'
-            }}>Project Proposal: Quadratic Funding Round</div>
+            }}>Document title</div>
             <div style={{
               fontSize: 'var(--text-base)', lineHeight: 1.8, color: 'var(--fg)',
               whiteSpace: 'pre-wrap', marginBottom: 'var(--space-xl)'
@@ -688,11 +675,11 @@ function calculateMatch(
             <CodeBlock
               code={sampleCode}
               language="typescript"
-              filename="quadratic-funding.ts"
+              filename="example.ts"
             />
           </div>
         ) : (
-          <TextEditor value={content} onChange={setContent} placeholder="Write your proposal..." minHeight={400} />
+          <TextEditor value={content} onChange={setContent} placeholder="Write here..." minHeight={400} />
         )}
       </div>
     </div>
@@ -706,19 +693,20 @@ function calculateMatch(
 const CardsLayout = () => {
   const [filter, setFilter] = React.useState('all');
 
+  // Placeholder cards that only show the layout. None of them is real content.
   const stories = [
-    { theme: 'green', label: 'Knowledge Garden', heading: 'Research & Publishing', body: 'Collective research on governance patterns, DAO structures, and systems innovation. Open-source and community-reviewed.', ctaText: 'Explore research', ctaHref: '#' },
-    { theme: 'orange', label: 'Programs', heading: 'Incubation & Grants', body: 'Supporting early-stage projects that align with our mission. Grants, mentorship, and community resources for builders.', ctaText: 'Apply for grants', ctaHref: '#' },
-    { theme: 'red', label: 'Community', heading: 'Events & Gatherings', body: 'Regular workshops, salons, and retreats. Building the relationships that make decentralized coordination work.', ctaText: 'Join events', ctaHref: '#' },
+    { theme: 'green', label: 'Label', heading: 'Story heading', body: 'Story body, about 120 characters, in cream on the dark card. Editors write this field for each story.', ctaText: 'Call to action', ctaHref: '#' },
+    { theme: 'orange', label: 'Label', heading: 'Story heading', body: 'Story body, about 120 characters, in cream on the dark card. Editors write this field for each story.', ctaText: 'Call to action', ctaHref: '#' },
+    { theme: 'red', label: 'Label', heading: 'Story heading', body: 'Story body, about 120 characters, in cream on the dark card. Editors write this field for each story.', ctaText: 'Call to action', ctaHref: '#' },
   ];
 
   const posts = [
-    { title: 'Conviction Voting in Practice', excerpt: 'How communities use time-weighted voting to surface high-conviction proposals.', date: 'May 15, 2026', tags: ['Governance', 'DAOs'], image: '../../assets/brand-showcase.webp' },
-    { title: 'Holographic Consensus Explained', excerpt: 'A two-layer approach combining prediction markets with collective voting.', date: 'May 2, 2026', tags: ['Mechanism Design'], image: '../../assets/brand-showcase.webp' },
-    { title: 'Regenerative Token Economics', excerpt: 'Designing token systems that create positive-sum outcomes for communities.', date: 'Apr 18, 2026', tags: ['Tokenomics', 'Research'], image: '../../assets/brand-showcase.webp' },
-    { title: 'DAOs as Coordination Infrastructure', excerpt: 'How decentralized autonomous organizations are reshaping institutional design.', date: 'Apr 5, 2026', tags: ['DAOs', 'Governance'], image: '../../assets/brand-showcase.webp' },
-    { title: 'Web3 for Public Goods', excerpt: 'Leveraging blockchain coordination mechanisms for funding the commons.', date: 'Mar 22, 2026', tags: ['Public Goods', 'Funding'], image: '../../assets/brand-showcase.webp' },
-    { title: 'The Plurality Thesis', excerpt: 'Moving beyond binary governance toward pluralistic decision-making systems.', date: 'Mar 10, 2026', tags: ['Plurality', 'Research'], image: '../../assets/brand-showcase.webp' },
+    { title: 'Update title, about 40 characters', excerpt: 'Excerpt, about 80 characters, shown under the title on each card.', date: 'Date', tags: ['Tag', 'Tag'], image: '../../assets/brand-showcase.webp' },
+    { title: 'Short title', excerpt: 'Short excerpt.', date: 'Date', tags: ['Tag'], image: '../../assets/brand-showcase.webp' },
+    { title: 'A longer update title, about 60 characters long', excerpt: 'A longer excerpt, about 120 characters, to show how card text wraps when an editor writes more.', date: 'Date', tags: ['Tag', 'Tag'], image: '../../assets/brand-showcase.webp' },
+    { title: 'Update title, about 40 characters', excerpt: 'Excerpt, about 80 characters, shown under the title on each card.', date: 'Date', tags: ['Tag'], image: '../../assets/brand-showcase.webp' },
+    { title: 'Update title, about 40 characters', excerpt: 'Excerpt, about 80 characters, shown under the title on each card.', date: 'Date', tags: ['Tag'], image: '../../assets/brand-showcase.webp' },
+    { title: 'Update title, about 40 characters', excerpt: 'Excerpt, about 80 characters, shown under the title on each card.', date: 'Date', tags: ['Tag', 'Tag'], image: '../../assets/brand-showcase.webp' },
   ];
 
   const filterTabs = [
@@ -747,7 +735,7 @@ const CardsLayout = () => {
       {/* Story Cards */}
       {(filter === 'all' || filter === 'stories') && (
         <div style={{ marginBottom: 'var(--space-2xl)' }}>
-          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-xl)', fontWeight: 700, color: 'var(--fg)', marginBottom: 'var(--space-lg)' }}>Story Cards — theme variants</h3>
+          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-xl)', fontWeight: 700, color: 'var(--fg)', marginBottom: 'var(--space-lg)' }}>Story cards: theme variants</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-lg)', background: 'var(--color-black)', padding: 'var(--space-xl)', borderRadius: 'var(--radius-lg)' }}>
             {stories.map((s, i) => <StoryCard key={i} {...s} />)}
           </div>
@@ -757,7 +745,7 @@ const CardsLayout = () => {
       {/* Blog Cards */}
       {(filter === 'all' || filter === 'blog') && (
         <div>
-          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-xl)', fontWeight: 700, color: 'var(--fg)', marginBottom: 'var(--space-lg)' }}>Blog Cards — grid with hover lift</h3>
+          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 'var(--text-xl)', fontWeight: 700, color: 'var(--fg)', marginBottom: 'var(--space-lg)' }}>Blog cards: grid with hover lift</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 'var(--space-lg)' }}>
             {posts.map((p, i) => <BlogCard key={i} {...p} />)}
           </div>

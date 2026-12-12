@@ -1,14 +1,21 @@
 /**
- * SuperBenefit Design System — Colors & Typography
- * Source: https://github.com/superbenefit/sb-website
- * Generated from src/styles/global.css + component evidence
+ * SuperBenefit Design System: colors and typography
  *
- * Usage: Link this file in your HTML `<head>`:
+ * Token values come from tokens.css, a copy of the relaunch's tokens
+ * (src/styles/global.css in superbenefit/sb-website, branch feature/relaunch).
+ * The relaunch is the source of truth. This file adds font loading, the
+ * --font-playfair and --font-inter variables that the relaunch gets from
+ * Astro's fonts config, a few tokens that only the relaunch mockups define,
+ * and base styles.
+ *
+ * Usage: link this file in your HTML <head>, next to tokens.css:
  *   <link rel="stylesheet" href="colors_and_type.css">
  *
- * Fonts: Load Playfair Display and Inter from Google Fonts:
+ * Fonts: load Playfair Display and Inter from Google Fonts:
  *   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
  */
+
+@import url("tokens.css");
 
 /* ============================================================
    FONT LOADING
@@ -39,108 +46,50 @@
 }
 
 /* ============================================================
-   DESIGN TOKENS
+   FONT VARIABLES
+   ============================================================
+   The relaunch's --font-serif and --font-sans read these two
+   variables. There, Astro's fonts config sets them; the fallbacks
+   below are the ones that config lists (astro.config.mjs).
    ============================================================ */
 
 :root {
-  /* ----------------------------------------------------------
-     Brand Colors — from SB_Palette.webp and global.css
-     ---------------------------------------------------------- */
-  --color-cream:       #edddc8;
-  --color-cream-light: #f5ede0;
-  --color-charcoal:    #2d2d2d;
-  --color-black:       #1a1a1a;
-  --color-orange:      #f5872c;
-  --color-orange-dark: #e06b10;
-  --color-red:         #c4401a;
-  --color-red-deep:    #a83215;
-  --color-green:       #7a9a4e;
-  --color-green-sage:  #8dad5c;
-  --color-gold:        #d4a843;
+  --font-playfair: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-inter:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
 
-  /* ----------------------------------------------------------
-     Semantic Colors
-     ---------------------------------------------------------- */
+/* ============================================================
+   TOKENS FROM THE MOCKUPS ONLY
+   ============================================================
+   These are defined in the :root of docs/relaunch/mockups/mockups.css
+   in sb-website, with these values, but not in the relaunch's
+   global.css. The UI kit and previews use them. Prefer the
+   tokens in tokens.css for new work.
+   ============================================================ */
+
+:root {
+  /* Semantic colors */
   --bg:                var(--color-cream);
   --bg-dark:           var(--color-black);
   --surface:           var(--color-cream-light);
-  --surface-glass:     rgba(30, 25, 20, 0.35);
+  --surface-glass:     #1e191459;
   --fg:                var(--color-charcoal);
   --fg-dark:           var(--color-cream);
-  --muted:             rgba(45, 45, 45, 0.7);
-  --muted-dark:        rgba(237, 221, 200, 0.75);
-  --border:            rgba(255, 255, 255, 0.08);
-  --border-light:      rgba(0, 0, 0, 0.08);
+  --muted:             #2d2d2db3;
+  --muted-dark:        #edddc8bf;
+  --border:            #ffffff14;
+  --border-light:      #00000014;
   --accent:            var(--color-orange);
   --accent-secondary:  var(--color-green);
   --accent-tertiary:   var(--color-red);
 
-  /* ----------------------------------------------------------
-     Gradients
-     ---------------------------------------------------------- */
-  --gradient-rainbow: conic-gradient(
-    from 180deg,
-    var(--color-gold),
-    var(--color-orange),
-    var(--color-red),
-    var(--color-green),
-    var(--color-gold)
-  );
-  --gradient-warm: linear-gradient(135deg, var(--color-orange), var(--color-red), var(--color-gold));
-  --gradient-cream: linear-gradient(168deg, var(--color-cream) 0%, var(--color-cream-light) 50%, var(--color-cream) 100%);
-
-  /* ----------------------------------------------------------
-     Typography
-     ---------------------------------------------------------- */
-  --font-serif:  'Playfair Display', Georgia, 'Iowan Old Style', serif;
-  --font-sans:   'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  /* Font aliases */
   --font-display: 'Playfair Display', Georgia, 'Iowan Old Style', serif;
   --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --text-xs:   clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
-  --text-sm:   clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
-  --text-base: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
-  --text-lg:   clamp(1.125rem, 1rem + 0.75vw, 1.375rem);
-  --text-xl:   clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
-  --text-2xl:  clamp(2rem, 1.5rem + 2.5vw, 3rem);
-  --text-3xl:  clamp(2.5rem, 1.8rem + 3.5vw, 4.5rem);
-  --text-hero: clamp(3rem, 2rem + 5vw, 6rem);
-
-  /* ----------------------------------------------------------
-     Spacing
-     ---------------------------------------------------------- */
-  --space-xs:  0.25rem;  /* 4px  */
-  --space-sm:  0.5rem;   /* 8px  */
-  --space-md:  1rem;     /* 16px */
-  --space-lg:  2rem;     /* 32px */
-  --space-xl:  4rem;     /* 64px */
-  --space-2xl: 8rem;     /* 128px */
-
-  /* ----------------------------------------------------------
-     Layout
-     ---------------------------------------------------------- */
-  --max-width:     1200px;
-  --header-height: 4rem;
-  --radius-sm:     8px;
-  --radius-md:     12px;
-  --radius-lg:     20px;
-  --radius-pill:   50px;
-
-  /* ----------------------------------------------------------
-     Transitions
-     ---------------------------------------------------------- */
-  --transition-fast:   150ms ease;
-  --transition-medium: 300ms ease;
-  --transition-slow:   600ms ease-out;
-
-  /* ----------------------------------------------------------
-     Shadows
-     ---------------------------------------------------------- */
-  --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.12);
-  --shadow-md:  0 4px 12px rgba(0, 0, 0, 0.15);
-  --shadow-lg:  0 8px 30px rgba(0, 0, 0, 0.2);
-  --shadow-glow: 0 0 20px rgba(245, 135, 44, 0.3);
+  /* Radius and shadow */
+  --radius-lg:        20px;
   --shadow-card-dark: 0 4px 24px rgba(0, 0, 0, 0.4), 0 12px 48px rgba(0, 0, 0, 0.25);
 }
 
