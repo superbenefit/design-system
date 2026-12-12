@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SuperBenefit — Card Components</title>
+  <title>SuperBenefit: Card Components</title>
   <link rel="icon" href="../assets/sb-icon.jpg" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../colors_and_type.css" />
@@ -201,19 +201,19 @@
   <p class="source-note" data-source-component="BlogCard.astro">Source: src/components/BlogCard.astro (blog cards) · src/components/StorySection.astro (story/glass cards) · src/styles/global.css (shadow/radius tokens) · src/styles/animations.css (hover transitions)</p>
 
   <h2 class="section-title">Blog Card (Light)</h2>
-  <p class="source-note">Source: BlogCard.astro — .blog-card with hover lift, left-border accent, image scale</p>
+  <p class="source-note">Source: BlogCard.astro: .blog-card with hover lift, left-border accent, image scale</p>
   <div class="grid">
     <article class="blog-card">
       <div class="card-image">
         <img src="../assets/brand-showcase.webp" alt="" />
       </div>
       <div class="card-body">
-        <time>May 30, 2026</time>
-        <h3>Governance Patterns for Decentralized Communities</h3>
-        <p class="card-excerpt">Exploring how emergent coordination structures can enable more resilient and adaptive organizations.</p>
+        <time>Date</time>
+        <h3>Update title, about 50 characters long</h3>
+        <p class="card-excerpt">Excerpt, about 100 characters. Editors write this field; it shows under the title on every card.</p>
         <div class="card-tags">
-          <span class="tag">Governance</span>
-          <span class="tag">DAOs</span>
+          <span class="tag">Tag</span>
+          <span class="tag">Tag</span>
         </div>
       </div>
     </article>
@@ -222,28 +222,27 @@
         <img src="../assets/sb-icon.jpg" alt="" />
       </div>
       <div class="card-body">
-        <time>May 15, 2026</time>
-        <h3>Systems Innovation in Practice</h3>
-        <p class="card-excerpt">How SuperBenefit approaches systems transformation through community-driven research and incubation.</p>
+        <time>Date</time>
+        <h3>Shorter update title</h3>
+        <p class="card-excerpt">Excerpt, about 60 characters long, on one line.</p>
         <div class="card-tags">
-          <span class="tag">Systems</span>
-          <span class="tag">Research</span>
+          <span class="tag">Tag</span>
         </div>
       </div>
     </article>
   </div>
 
   <h2 class="section-title">Story Card (Dark)</h2>
-  <p class="source-note">Source: StorySection.astro — .story-card with 20px radius, 3px accent stripe, grain texture</p>
+  <p class="source-note">Source: StorySection.astro: .story-card with 20px radius, 3px accent stripe, grain texture</p>
   <div class="dark-bg">
     <div class="story-card">
-      <h2>Exploring Governance</h2>
-      <p>Researching and incubating initiatives that harness emerging technologies and practices for decentralized coordination in pursuit of systems transformation.</p>
+      <h2>Story heading</h2>
+      <p>Story body, about 120 characters, in cream on the charcoal card, under a three-pixel accent stripe.</p>
     </div>
   </div>
 
   <h2 class="section-title">Glass Card (Dark)</h2>
-  <p class="source-note">Source: StorySection.astro — .story-featured-card / .story-grid-card with backdrop-filter: blur(12px), theme-tinted borders</p>
+  <p class="source-note">Source: StorySection.astro: .story-featured-card / .story-grid-card with backdrop-filter: blur(12px), theme-tinted borders</p>
   <div class="dark-bg">
     <div class="grid">
       <div class="glass-card">
@@ -251,9 +250,9 @@
           <img src="../assets/sb-icon.jpg" alt="" style="width:100%;height:100%;object-fit:cover;" />
         </div>
         <div class="glass-body">
-          <time>May 30</time>
-          <h3>Governance Patterns</h3>
-          <p>Exploring coordination structures for resilient organizations.</p>
+          <time>Date</time>
+          <h3>Card title</h3>
+          <p>Card summary, about 60 characters long.</p>
         </div>
       </div>
       <div class="glass-card">
@@ -261,9 +260,9 @@
           <img src="../assets/brand-showcase.webp" alt="" style="width:100%;height:100%;object-fit:cover;" />
         </div>
         <div class="glass-body">
-          <time>May 15</time>
-          <h3>Systems Innovation</h3>
-          <p>Community-driven research and incubation approaches.</p>
+          <time>Date</time>
+          <h3>Card title</h3>
+          <p>Card summary, about 60 characters long.</p>
         </div>
       </div>
     </div>

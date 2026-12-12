@@ -6,10 +6,10 @@ This is a Claude Design package reuse guide. It documents the applied kit struct
 
 ```
 ui_kits/app/
-├── index.html              # Browser entry — React 18 + Babel + colors_and_type.css
+├── index.html              # Browser entry: React 18 + Babel + colors_and_type.css
 ├── README.md               # This reuse guide
 └── components/             # 16 React+Babel JSX component files (+ App.jsx = 17 total)
-    ├── App.jsx             # Shell — tabbed component browser with 6 layout configurations
+    ├── App.jsx             # Shell: tabbed component browser with 6 layout configurations
     ├── Avatar.jsx          # Avatar with status indicator (online/away/busy/offline) and initials fallback
     ├── BlogCard.jsx        # Cream card with image, date, title, excerpt, and tags
     ├── ChatMessage.jsx     # Message bubble (sent/received, avatar, timestamp, code variant)
@@ -28,7 +28,7 @@ ui_kits/app/
     └── Toolbar.jsx         # Action toolbar with icon buttons, separators, and disabled states
 ```
 
-The entry point `index.html` loads React 18, ReactDOM 18, Babel standalone, and `../../colors_and_type.css`, then loads each component JSX file from `components/` and mounts the composed `App` component into `#root`. Each JSX file exposes itself as `window.ComponentName`. Icons are inlined SVGs matching the lucide icon style — no external CDN dependency.
+The entry point `index.html` loads React 18, ReactDOM 18, Babel standalone, and `../../colors_and_type.css`, then loads each component JSX file from `components/` and mounts the composed `App` component into `#root`. Each JSX file exposes itself as `window.ComponentName`. Icons are inlined SVGs matching the lucide icon style, no external CDN dependency.
 
 ## Component files
 
@@ -59,38 +59,38 @@ window.Avatar = Avatar;
 
 ## Usage workflow
 
-1. **Open `index.html`** in a browser — it loads React 18, ReactDOM 18, Babel standalone, `../../colors_and_type.css`, all component JSX files from `components/`, and renders the composed App shell. Use the header tabs to switch between 6 layout configurations:
-   - **Dashboard** — Sidebar + KPI cards + sortable activity table
-   - **Chat** — ChatThread + ChatMessage + Composer with live conversation simulation
-   - **Data Table** — Searchable, sortable, selectable table with pagination and bulk actions
-   - **Form** — Settings page with text inputs, textarea, toggle switches, radio groups, toast notifications, and confirmation modal
-   - **Editor** — TextEditor + CodeBlock with write/preview toggle and formatting toolbar
-   - **Cards** — StoryCard and BlogCard galleries with filter tabs
-2. **Copy component files** into your own project — each JSX file is self-contained and references design tokens through CSS custom properties.
-3. **Use SuperBenefit tokens** — all components consume `var(--color-*)`, `var(--font-*)`, `var(--radius-*)`, `var(--shadow-*)`, and `var(--gradient-*)` from `../../colors_and_type.css`.
-4. **Adapt for your framework** — components are plain React; remove the Babel script tag and use a build tool (Vite, Next.js, etc.) for production.
-5. **Swap assets** — replace `../../assets/*` image references with your own brand images while keeping the token values.
+1. **Open `index.html`** in a browser: it loads React 18, ReactDOM 18, Babel standalone, `../../colors_and_type.css`, all component JSX files from `components/`, and renders the composed App shell. Use the header tabs to switch between 6 layout configurations:
+   - **Dashboard**: Sidebar + KPI cards + sortable activity table
+   - **Chat**: ChatThread + ChatMessage + Composer with live conversation simulation
+   - **Data Table**: Searchable, sortable, selectable table with pagination and bulk actions
+   - **Form**: Settings page with text inputs, textarea, toggle switches, radio groups, toast notifications, and confirmation modal
+   - **Editor**: TextEditor + CodeBlock with write/preview toggle and formatting toolbar
+   - **Cards**: StoryCard and BlogCard galleries with filter tabs
+2. **Copy component files** into your own project: each JSX file is self-contained and references design tokens through CSS custom properties.
+3. **Use SuperBenefit tokens**: all components consume `var(--color-*)`, `var(--font-*)`, `var(--radius-*)`, `var(--shadow-*)`, and `var(--gradient-*)` from `../../colors_and_type.css`.
+4. **Adapt for your framework**: components are plain React; remove the Babel script tag and use a build tool (Vite, Next.js, etc.) for production.
+5. **Swap assets**: replace `../../assets/*` image references with your own brand images while keeping the token values.
 
 ## Design notes
 
 Components follow shadcn/ui patterns themed with SuperBenefit brand tokens:
 
-- **Focus states** — `:focus-visible` with orange ring (`box-shadow: 0 0 0 3px rgba(245, 135, 44, 0.15)`)
-- **Hover states** — subtle lift (`translateY(-2px/-4px)`) with shadow elevation; row highlighting on data tables
-- **Disabled states** — `opacity: 0.5` + `cursor: not-allowed` or `cursor: default`
-- **Color system** — cream background (`#edddc8`), charcoal text (`#2d2d2d`), orange accent (`#f5872c`), with green (`#7a9a4e`), red (`#c4401a`), and gold (`#d4a843`) secondary accents
-- **Typography** — Playfair Display for headings (serif, 700/900 weight), Inter for body (sans-serif, 400-700 weight), monospace for code/metadata
-- **Cards** — two variants: light cream cards (12px radius, `--shadow-sm`, hover `translateY(-4px)`) and dark elevated StoryCards (20px radius, theme-colored accent stripe, grain texture)
-- **Buttons** — primary (orange bg, cream text, pill/rounded shape, `translateY(-2px)` hover), ghost (transparent, border-only), and glass CTA (accent-tinted bg, accent border, glow on hover)
-- **Data table** — sortable columns with chevron indicators, selectable rows, bulk action bar, pagination
-- **Inputs & forms** — shadcn-inspired focus rings, toggle switches with slide animation, radio button groups with active highlight
-- **Toasts & modals** — stacking notification system with auto-dismiss; overlay dialog with backdrop blur and click-outside-to-close
-- **Tab navigation** — pill-style inline tab buttons in the header bar with icon + label, active/inactive states
+- **Focus states**: `:focus-visible` with orange ring (`box-shadow: 0 0 0 3px rgba(245, 135, 44, 0.15)`)
+- **Hover states**: subtle lift (`translateY(-2px/-4px)`) with shadow elevation; row highlighting on data tables
+- **Disabled states**: `opacity: 0.5` + `cursor: not-allowed` or `cursor: default`
+- **Color system**: cream background (`#edddc8`), charcoal text (`#2d2d2d`), orange accent (`#f5872c`), with green (`#7a9a4e`), red (`#c4401a`), and gold (`#d4a843`) secondary accents
+- **Typography**: Playfair Display for headings (serif, 700/900 weight), Inter for body (sans-serif, 400-700 weight), monospace for code/metadata
+- **Cards**: two variants: light cream cards (12px radius, `--shadow-sm`, hover `translateY(-4px)`) and dark elevated StoryCards (20px radius, theme-colored accent stripe, grain texture)
+- **Buttons**: primary (orange bg, cream text, pill/rounded shape, `translateY(-2px)` hover), ghost (transparent, border-only), and glass CTA (accent-tinted bg, accent border, glow on hover)
+- **Data table**: sortable columns with chevron indicators, selectable rows, bulk action bar, pagination
+- **Inputs & forms**: shadcn-inspired focus rings, toggle switches with slide animation, radio button groups with active highlight
+- **Toasts & modals**: stacking notification system with auto-dismiss; overlay dialog with backdrop blur and click-outside-to-close
+- **Tab navigation**: pill-style inline tab buttons in the header bar with icon + label, active/inactive states
 
 ## Source basis
 
 Derived from two primary sources:
 
-1. **SuperBenefit website** (`https://github.com/superbenefit/sb-website`) — Git-clone intake with 36 snapshot files under `context/github/superbenefit-sb-website/files/`. Provides the cream/charcoal/orange palette, Playfair Display + Inter typography, glass card patterns, scroll-driven CSS animations, and the hero/story-card/CTA/page-section layout vocabulary.
+1. **SuperBenefit website** (`https://github.com/superbenefit/sb-website`), Git-clone intake with 36 snapshot files under `context/github/superbenefit-sb-website/files/`. Provides the cream/charcoal/orange palette, Playfair Display + Inter typography, glass card patterns, scroll-driven CSS animations, and the hero/story-card/CTA/page-section layout vocabulary.
 
-2. **shadcn/ui** (`https://ui.shadcn.com`) — Component architecture and interaction patterns. Accessible, composable primitives themed with SuperBenefit tokens. Provides the focus-ring contract, button/badge/avatar/input sizing conventions, data table patterns with sorting/pagination/selection, and overlay/dialog/tab patterns. Icons follow the lucide style (inline SVGs, no CDN dependency).
+2. **shadcn/ui** (`https://ui.shadcn.com`): Component architecture and interaction patterns. Accessible, composable primitives themed with SuperBenefit tokens. Provides the focus-ring contract, button/badge/avatar/input sizing conventions, data table patterns with sorting/pagination/selection, and overlay/dialog/tab patterns. Icons follow the lucide style (inline SVGs, no CDN dependency).

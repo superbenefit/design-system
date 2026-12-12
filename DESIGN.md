@@ -3,69 +3,59 @@
 > Category: Custom
 > Surface: web
 
-SuperBenefit — a community of practice using emerging technologies for systems transformation.
+SuperBenefit is a worker self-directed nonprofit run by small teams called cells.
 
-## Source Context
+## Source of truth
 
-This design system is derived from the SuperBenefit website source repository:
+The relaunch of superbenefit.org is the source of truth: the `feature/relaunch` branch of `https://github.com/superbenefit/sb-website`. Its tokens are in `src/styles/global.css`, taken from the owner's mockups in `docs/relaunch/mockups/`, and `tokens.css` in this repo is a copy of them. Where this file and the relaunch disagree, the relaunch is right and this file needs fixing.
 
-- **Repository:** `https://github.com/superbenefit/sb-website`
-- **Intake method:** Git clone (local this-device access)
+This file was first written from a snapshot of sb-website taken before the relaunch (Astro 6, plain CSS). The token values below now match the relaunch. Sections 5, 6 and 7 still describe the components, layout and motion of that earlier site; for the relaunch's pages and components, see its mockups.
+
 - **Evidence note:** `context/github/superbenefit-sb-website.md`
-- **Snapshot files:** `context/github/superbenefit-sb-website/files/` (36 source files)
-- **Stack:** Astro 6 (`astro ^6.0.4` in the snapshot's `package.json`), Cloudflare Workers, TypeScript, plain CSS (no Tailwind) at intake. The live site has since moved to Astro 7, with Tailwind CSS v4 available alongside the same CSS custom properties
+- **Snapshot files:** `context/github/superbenefit-sb-website/files/`
 
 ### Source files backing each section
 
 | DESIGN.md Section | Primary Source Files | What was extracted |
 |-------------------|---------------------|-------------------|
-| 1. Visual Theme | `sb-icon.jpg`, `brand-showcase.webp`, `README.md` | Watercolor textures, parchment backgrounds, visionary mood |
-| 2. Color | `src/styles/global.css` (lines 4–15), `SB_Palette.webp` | 11 brand hex values, semantic roles, gradient definitions |
-| 3. Typography | `src/styles/global.css` (lines 28–39), `src/layouts/BaseLayout.astro` | Font families, fluid clamp() scale, heading hierarchy |
-| 4. Spacing | `src/styles/global.css` (lines 41–51) | 6 spacing tokens, max-width, header-height |
+| 1. Visual Theme | `sb-icon.jpg`, `brand-showcase.webp`, `README.md` | Watercolor textures, cream paper backgrounds |
+| 2. Color | Relaunch `src/styles/global.css` (via `tokens.css`), `SB_Palette.webp` | 11 brand hex values, semantic roles, gradient definitions |
+| 3. Typography | Relaunch `src/styles/global.css` and `astro.config.mjs` | Font families, fluid clamp() scale, heading hierarchy |
+| 4. Spacing | Relaunch `src/styles/global.css` | Spacing tokens, max-width, header-height |
 | 5. Layout | `src/components/StorySection.astro`, `src/components/BlogList.astro`, `src/components/Header.astro` | Grid systems, breakpoints, page structure, responsive behavior |
 | 6. Components | `src/components/BlogCard.astro`, `src/components/CallToAction.astro`, `src/components/StorySection.astro`, `src/components/Header.astro`, `src/components/Nav.astro` | Button styles, card patterns, navigation, tags |
 | 7. Motion | `src/styles/animations.css` (all keyframes and timeline rules) | Scroll-driven reveals, parallax, header solidify, decorative loops |
-| 8. Voice | `src/components/CallToAction.astro`, `src/components/MissionStatement.astro`, `src/pages/index.astro` | Copy style, terminology, CTA language, mission statement |
+| 8. Voice | Relaunch `docs/relaunch/brief.md` (content standard) | Copy rules |
 | 9. Anti-patterns | User directive in project setup + source analysis | Avoided tropes identified from source and user requirements |
 
 ### UI Kit Components
 
 In addition to the source-derived website components, the design system ships an applied UI kit (`ui_kits/app/components/`) with reusable components. `App`, `Header`, `Sidebar`, `Hero`, `StoryCard`, `BlogCard` and `Footer` restate the website's shell, hero and cards; the app-level components are:
 
-- **Avatar** — User/assistant avatar with status indicator (`online`/`away`/`busy`/`offline`) and initials fallback
-- **ChatMessage** — Chat bubble with sent/received alignment, avatar, timestamp, read status, and text/code variants
-- **ChatThread** — Scrollable message thread with auto-scroll, typing indicator animation, and empty state
-- **Composer** — Rich chat input with auto-resizing textarea, Enter-to-send, Shift+Enter for newline, disabled state
-- **CodeBlock** — Syntax-highlighted code display with window chrome (traffic lights), language label, copy button with feedback
-- **TextEditor** — Rich text editing surface with formatting toolbar and character count
-- **NavigationBar** — Bottom or top tab navigation with active indicator bar and safe-area padding
-- **Toolbar** — Action toolbar with icon buttons, separators, active/disabled states
-- **Modal** — Overlay dialog with backdrop blur, close button, click-outside-to-close, size variants
-- **Toast** — Status notification with auto-dismiss, stacking, type-colored borders (`info`/`success`/`warning`/`error`)
+- **Avatar**: User/assistant avatar with status indicator (`online`/`away`/`busy`/`offline`) and initials fallback
+- **ChatMessage**: Chat bubble with sent/received alignment, avatar, timestamp, read status, and text/code variants
+- **ChatThread**: Scrollable message thread with auto-scroll, typing indicator animation, and empty state
+- **Composer**: Rich chat input with auto-resizing textarea, Enter-to-send, Shift+Enter for newline, disabled state
+- **CodeBlock**: Syntax-highlighted code display with window chrome (traffic lights), language label, copy button with feedback
+- **TextEditor**: Rich text editing surface with formatting toolbar and character count
+- **NavigationBar**: Bottom or top tab navigation with active indicator bar and safe-area padding
+- **Toolbar**: Action toolbar with icon buttons, separators, active/disabled states
+- **Modal**: Overlay dialog with backdrop blur, close button, click-outside-to-close, size variants
+- **Toast**: Status notification with auto-dismiss, stacking, type-colored borders (`info`/`success`/`warning`/`error`)
 
 These components apply the SuperBenefit design tokens to common app patterns (chat, navigation, editing, code display) and are demonstrated in the browser-runnable `ui_kits/app/index.html`.
 
 ## 1. Visual Theme & Atmosphere
 
-**Mood:** Warm, visionary, and organic. The system evokes a sense of collaborative exploration and regenerative potential. It balances lush watercolor textures with clean typography and warm lighting effects. The overall feeling is approachable yet elevated — like a well-crafted journal or community gathering space rather than a sterile tech product.
+The brand images (`sb-icon.jpg`, `brand-showcase.webp`) use watercolor textures. The pages pair them with cream paper backgrounds (`--color-cream`, `--color-cream-light`), Playfair Display headings and Inter body text. Color is used with restraint: orange is the main accent, and green, red and gold are secondary.
 
-**Source context:** The SuperBenefit website (`https://github.com/superbenefit/sb-website`) used Astro 6 with plain CSS (no Tailwind) when it was captured; it now runs Astro 7 with Tailwind CSS v4 available. Design tokens live in `src/styles/global.css` and component-scoped `<style>` blocks. The visual language prioritizes:
-- Lush watercolor textures (evident in `sb-icon.jpg`)
-- Soft paper/parchment backgrounds (`--color-cream`, `--color-cream-light`)
-- Clean, gradual transitions and warm lighting
-- Clear, human communication over AI-generated flash
-- A visionary, community-forward vibe
-
-**Anti-slop stance:** Downplay anything jarring or obviously computer-generated. Avoid aggressive gradients, generic emoji, rounded cards with left-border accents, and warm beige/peach/pink AI canvas defaults. Prioritize natural textures, subtle grain, and restrained color usage.
+Avoid aggressive gradients, generic emoji, rounded cards with left-border accents, and the beige, peach and pink backgrounds that AI tools default to. The cream here is the brand's own color, from the watercolor palette.
 
 ## 2. Color
 
-> **Source:** `src/styles/global.css` (lines 4–15), `SB_Palette.webp`
+> **Source:** relaunch `src/styles/global.css`, copied in `tokens.css`; `SB_Palette.webp`
 
-### Brand Palette (from SB_Palette.webp and global.css)
-
-Extracted from `src/styles/global.css` lines 4–15:
+### Brand Palette
 
 ```css
 :root {
@@ -76,24 +66,26 @@ Extracted from `src/styles/global.css` lines 4–15:
   --color-orange: #f5872c;
   --color-orange-dark: #e06b10;
   --color-red: #c4401a;
-  --color-red-deep: #a83215;
+  --color-red-deep: #8f3b24; /* the mockups' #a83215, toned down (owner, 2026-11-23) */
   --color-green: #7a9a4e;
   --color-green-sage: #8dad5c;
   --color-gold: #d4a843;
 }
 ```
 
+Each color also has an `-rgb` variant holding its channels (for example `--color-red-deep-rgb: 143 59 36`), for `rgb(var(--color-red-deep-rgb) / 0.5)`.
+
 | Token | Hex | Role |
 |-------|-----|------|
-| `--color-cream` | `#edddc8` | Primary background — warm parchment |
+| `--color-cream` | `#edddc8` | Primary background, warm parchment |
 | `--color-cream-light` | `#f5ede0` | Elevated surfaces, cards |
 | `--color-charcoal` | `#2d2d2d` | Primary text, dark sections |
 | `--color-black` | `#1a1a1a` | Deepest background (hero, footer) |
-| `--color-orange` | `#f5872c` | Primary accent — CTAs, links, highlights |
+| `--color-orange` | `#f5872c` | Primary accent, CTAs, links, highlights |
 | `--color-orange-dark` | `#e06b10` | Hover states, emphasis |
-| `--color-red` | `#c4401a` | Secondary accent — energy, urgency |
-| `--color-red-deep` | `#a83215` | Deep red for gradients |
-| `--color-green` | `#7a9a4e` | Tertiary accent — growth, nature |
+| `--color-red` | `#c4401a` | Secondary accent, energy, urgency |
+| `--color-red-deep` | `#8f3b24` | Deep red |
+| `--color-green` | `#7a9a4e` | Tertiary accent, growth, nature |
 | `--color-green-sage` | `#8dad5c` | Lighter green for labels |
 | `--color-gold` | `#d4a843` | Warm highlight, gradient anchor |
 
@@ -120,34 +112,35 @@ Extracted from `src/styles/global.css` lines 4–15:
 --gradient-warm: linear-gradient(135deg, var(--color-orange), var(--color-red), var(--color-gold));
 ```
 
-The rainbow gradient is used sparingly: header border stripe, footer border. The warm gradient appears in hero typography and CTA section backgrounds.
+```css
+--stripe: linear-gradient(to bottom, var(--color-red) 0 25%, var(--color-orange) 25% 50%, var(--color-gold) 50% 75%, var(--color-green) 75% 100%);
+--rule: 2px solid var(--color-charcoal);
+--rule-dark: 2px solid var(--color-cream);
+```
+
+On the site before the relaunch, the rainbow gradient was the header and footer border, and the warm gradient filled hero text and the call-to-action section. `--stripe`, `--rule` and `--rule-dark` come from the relaunch mockups.
 
 ## 3. Typography
 
-> **Source:** `src/styles/global.css` (lines 28–39), `src/layouts/BaseLayout.astro` (Font declarations)
+> **Source:** relaunch `src/styles/global.css` and `astro.config.mjs`
 
 ### Font Families
 
-From `src/layouts/BaseLayout.astro`:
+The relaunch loads both fonts from Google Fonts through Astro's fonts config in `astro.config.mjs`, which sets two CSS variables:
 
-```astro
-<Font cssVariable="--font-playfair" preload />
-<Font cssVariable="--font-inter" preload />
-```
+| Variable | Font | Weights | Fallback |
+|----------|------|---------|----------|
+| `--font-playfair` | Playfair Display | 400 to 900, normal and italic | Georgia, 'Times New Roman', serif |
+| `--font-inter` | Inter | 100 to 900 | -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif |
 
-From `src/styles/global.css` lines 28–30:
+The tokens read those variables:
 
 ```css
 --font-serif: var(--font-playfair);
 --font-sans: var(--font-inter);
 ```
 
-| Role | Font | Fallback |
-|------|------|----------|
-| Display / Serif | Playfair Display | Georgia, 'Iowan Old Style', serif |
-| Body / Sans | Inter | -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif |
-
-**Note:** The source uses Astro's experimental `<Font>` component with CSS variables `--font-playfair` and `--font-inter`. For external use, load via Google Fonts or use the fallback stacks above.
+Outside Astro, define `--font-playfair` and `--font-inter` yourself; `colors_and_type.css` does this with the fallbacks above.
 
 ### Type Scale (fluid, clamp-based)
 
@@ -179,7 +172,7 @@ From `src/styles/global.css` lines 28–30:
 
 ## 4. Spacing
 
-> **Source:** `src/styles/global.css` (lines 41–51)
+> **Source:** relaunch `src/styles/global.css`
 
 ### Spacing Scale
 
@@ -188,6 +181,7 @@ From `src/styles/global.css` lines 28–30:
 --space-sm:  0.5rem;    /* 8px */
 --space-md:  1rem;      /* 16px */
 --space-lg:  2rem;      /* 32px */
+--space-xl-half: 3rem;  /* 48px */
 --space-xl:  4rem;      /* 64px */
 --space-2xl: 8rem;      /* 128px */
 ```
@@ -229,13 +223,13 @@ From `src/styles/global.css` lines 28–30:
 ### Page Structure
 
 Typical page flow:
-1. **Fixed Header** — blurred glass, rainbow border-bottom, logo + nav
-2. **Hero** — full viewport, starfield background, centered icon + tagline
-3. **SectionDivider** — SVG wave transition
-4. **MissionStatement** — cream gradient background, purpose + body text
-5. **CardsStage** — dark charcoal wrapper with grain texture, overlapping story cards
-6. **CallToAction** — orange background with radial glows
-7. **Footer** — black background, starfield, brand + social + copyright
+1. **Fixed Header**: blurred glass, rainbow border-bottom, logo + nav
+2. **Hero**: full viewport, starfield background, centered icon + tagline
+3. **SectionDivider**: SVG wave transition
+4. **MissionStatement**: cream gradient background, purpose + body text
+5. **CardsStage**: dark charcoal wrapper with grain texture, overlapping story cards
+6. **CallToAction**: orange background with radial glows
+7. **Footer**: black background, starfield, brand + social + copyright
 
 ## 6. Components
 
@@ -272,7 +266,7 @@ Typical page flow:
 - Hover: `translateY(-4px)`, `var(--shadow-lg)`
 - Image: 16:9 aspect ratio, `scale(1.04)` on hover
 
-**Story Card (`.story-card`) — elevated dark card:**
+**Story Card (`.story-card`), elevated dark card:**
 - Border-radius: `20px` (14px mobile)
 - Shadow: `0 4px 24px rgba(0,0,0,0.4), 0 12px 48px rgba(0,0,0,0.25)`
 - Top accent stripe: `3px` height, theme-colored (green/orange/red)
@@ -401,26 +395,22 @@ From `src/styles/animations.css`:
 ### View Transitions
 
 - Root crossfade: 200ms fade-out / 300ms fade-in
-- Blog post transitions: 180ms fade-out / 250ms fade-in (no scale — avoids morphing artifacts)
+- Blog post transitions: 180ms fade-out / 250ms fade-in (no scale, avoids morphing artifacts)
 
 ## 8. Voice & Brand
 
-> **Source:** `src/components/CallToAction.astro`, `src/components/MissionStatement.astro`, `src/pages/index.astro`
+> **Source:** content standard in the relaunch's `docs/relaunch/brief.md`
 
-### Copy Style
+All public copy follows that content standard. In short:
 
-- Warm, inviting, community-first
-- Action-oriented but not aggressive
-- Example CTA: "Pull Up a Chair" — not "Sign Up Now"
-- Example tagline: "Let's make better faster, together."
-- Technical concepts (DAOs, governance, web3) explained in human terms
+- Every section says who it is for, what they get, what it costs and what happens next.
+- Every claim carries a name, number, date, place or link.
+- No values grids and no unattributed pull quotes.
+- Avoid: flywheel, ecosystem (as self-description), unqualified "regenerative", systems transformation, harness, weave, catalyze, "emerging technologies", "at the edge of".
+- No "not X, but Y", no rhythm triplets, no em dashes.
+- Agent-drafted copy gets a human edit before publish.
 
-### Terminology
-
-- "Knowledge Garden" — not "Documentation" or "Wiki"
-- "Community of practice" — not "Company" or "Team"
-- "Systems transformation" — not "Digital transformation"
-- "Regenerative ecosystem" — core value proposition
+Placeholder text names the field and its length (for example "Project summary, about 120 characters"). It is never invented copy.
 
 ### Capitalization
 
@@ -443,20 +433,19 @@ From `src/styles/animations.css`:
 
 ### Interaction
 
-- ❌ JavaScript animation libraries — all motion is CSS scroll-driven or simple keyframes
-- ❌ Modal dialogs / popups — the site uses page transitions and inline CTAs
-- ❌ Dropdown menus — navigation is flat links
-- ❌ Carousels / sliders — content is scroll-driven reveal
+- ❌ JavaScript animation libraries: all motion is CSS scroll-driven or simple keyframes
+- ❌ Modal dialogs / popups: the site before the relaunch used page transitions and inline CTAs
+- ❌ Dropdown menus: navigation on the site before the relaunch was flat links
 
 ### Content
 
 - ❌ Invented metrics without sources
-- ❌ Filler copy — "Feature One / Feature Two"
+- ❌ Filler copy: "Feature One / Feature Two"
 - ❌ Lorem ipsum
 - ❌ Generic stat-slop
 
 ### Technical
 
-- ❌ Tailwind CSS — the source uses plain CSS with custom properties
-- ❌ Heavy JavaScript frameworks — Astro with minimal JS
-- ❌ Background-position animations — use `transform: translateY()` for parallax (GPU-composited)
+- ❌ Tailwind CSS in pages built from this kit, which uses plain CSS custom properties. The relaunch uses Tailwind 4 and maps the color tokens to Tailwind colors with `@theme inline`.
+- ❌ Heavy JavaScript frameworks: Astro with minimal JS
+- ❌ Background-position animations: use `transform: translateY()` for parallax (GPU-composited)
